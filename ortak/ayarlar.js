@@ -35,6 +35,12 @@ const bolumler = [
     etiket: "Uzay · keşfet",
     not: "Yakınımızdaki gezegenlerden uzak galaksilere. Gök cisimlerini hareketli görünümleriyle keşfet, onları ilginç yapan şeyleri öğren.",
     yol: "astronomi/index.html"
+  },
+  {
+    ad: "Koşu atlası",
+    etiket: "Koşu · oryantiring",
+    not: "Her koşu haritada bir iz. Rotalarım, antrenman takvimim ve kilometreler içinde biriken istatistikler.",
+    yol: "spor/index.html"
   }
 ];
 
