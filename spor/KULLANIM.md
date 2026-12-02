@@ -22,27 +22,21 @@ Garmin Connect veya Strava’dan GPX/TCX dışa aktar; **Dosya içe aktar** ile 
 
 JSON yedeği başka bir cihazda aynı düğmeden içe aktarılabilir. Tarayıcı verilerini temizlemek arşivi siler; ara sıra yedek indir. Yerel dosya (`file://`) üzerinden depolama davranışı tarayıcıya göre değişir; GitHub Pages veya aşağıdaki özel servis önerilir.
 
-## Garmin → Strava → Atlas otomatik aktarımı
+## Garmin → Atlas otomatik aktarımı
 
 ### Hazır özel panel (önerilen)
 
-[Strava bağlantısını aç](https://kutay-kosu-atlasi.paddedchar4.chatgpt.site/setup.html).
+[Garmin bağlantısını aç](https://kutay-kosu-atlasi.paddedchar4.chatgpt.site/setup.html).
 
-Bu panel yalnızca sahibinin ChatGPT hesabıyla açılır. Strava API uygulamanı https://www.strava.com/settings/api adresinde oluştur:
+Bu panel yalnızca sahibinin ChatGPT hesabıyla açılır. [Garmin Personal API](https://connect.garmin.com/app/settings/personalApiToken) ekranında oluşturduğun anahtarı özel paneldeki **Personal API Key** alanına gir ve **Garmin’i bağla ve koşularımı getir** düğmesine bas. Strava aboneliği veya dosyaları tek tek yüklemek gerekmez. Anahtar şifrelenerek sunucuda saklanır; GitHub'a veya sohbet mesajlarına ekleme.
 
-- Application Name: **Kutay Koşu Atlası**
-- Website: `https://kutay-kosu-atlasi.paddedchar4.chatgpt.site`
-- Authorization Callback Domain: `kutay-kosu-atlasi.paddedchar4.chatgpt.site` (protokol veya yol olmadan)
+İlk aktarımda önce aktivite özetleri, ardından GPS rotaları alınır. Aktarım bitene kadar özel atlası açık bırak. Panel açıkken yeni kayıtlar 15 dakikada bir kontrol edilir. **Sayfa kapalıyken çalışan zamanlama henüz etkin değildir.** Garmin kayıtları özel sunucuda saklanır; notlar ve dosyadan içe aktarılanlar tarayıcıya özeldir. Genel GitHub sayfası kişisel aktivitelerini göstermez. GPS olmayan veya okunamayan rota dosyalarında aktivite istatistikleri korunur. Anahtarın süresi dolunca bağlantıyı yenilemen gerekir.
 
-Client ID ve Client Secret bilgilerini yalnızca özel paneldeki forma yaz. Gizli anahtar şifrelenerek sunucuda tutulur; GitHub'a veya sohbet mesajlarına ekleme. Kaydetme sonrasında Strava'nın izin sayfası açılır. Özel aktiviteleri okuma iznini de ver; hesabına yazma izni istenmez.
-
-Strava'nın [güncel belgeleri](https://developers.strava.com/docs/getting-started/) yeni API uygulaması oluşturmak için abonelik gerektiriyor. Abonelik olmadan dosya içe aktarma kullanılabilir.
-
-Bağlantıdan sonra özel atlas açıkken ilk geçmiş aktarımı yapılır ve yeni kayıtlar 15 dakikada bir kontrol edilir. **Bu barındırılan sürümde sayfa kapalıyken çalışan zamanlama veya webhook henüz etkin değildir.** Strava kayıtları özel sunucuda saklanır; notlar ve dosyadan içe aktarılanlar tarayıcıya özeldir. Genel GitHub sayfası kişisel Strava verilerini göstermez.
+Strava bağlantısı özel panelde alternatif olarak bulunur. Aynı anda tek sağlayıcı bağlanır; Garmin ile Strava'daki aynı koşular iki kez indirilmez.
 
 ### Kendi Node.js servisini çalıştırmak (alternatif)
 
-Garmin zaten Strava’ya eşitlendiği için ikinci bir Garmin bağlantısı gerekmez. Strava OAuth üzerinden yalnızca aktiviteleri okuruz. GitHub Pages statik barındırmadır; gizli anahtar saklayamaz veya arka planda sunucu çalıştıramaz. Bu nedenle **hesap bağlama ve otomatik eşitleme için özel servis gerekir**. Halka açık sayfadaki **Strava ile bağlan** düğmesi artık barındırılan özel paneli açar.
+Garmin zaten Strava’ya eşitlendiği için ikinci bir Garmin bağlantısı gerekmez. Strava OAuth üzerinden yalnızca aktiviteleri okuruz. GitHub Pages statik barındırmadır; gizli anahtar saklayamaz veya arka planda sunucu çalıştıramaz. Bu nedenle **hesap bağlama ve otomatik eşitleme için özel servis gerekir**. Halka açık sayfadaki **Garmin / Strava bağla** düğmesi barındırılan özel paneli açar. Aşağıdaki Node.js alternatifi yalnızca Strava içindir.
 
 ### Kendi bilgisayarında özel servis
 
