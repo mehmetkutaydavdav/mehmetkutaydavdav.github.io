@@ -1,5 +1,12 @@
 # Kutay — kişisel site
 
+## Koşu atlası
+
+`spor/index.html`: Strava turuncusuyla kişisel rota/ısı haritası, spor istatistikleri,
+antrenman takvimi, hedef ve oryantiring günlüğü. GPX, TCX, Strava CSV ve JSON içe
+aktarma tarayıcıda çalışır. Otomatik Strava aktarımı için özel Node servisi gerekir;
+hesap bağlantısı yapılmadan canlı veri gösterilmez. Kurulum: [spor/KULLANIM.md](spor/KULLANIM.md).
+
 Tek bir klasör. Sunucu, kurulum, hesap gerekmiyor.
 `index.html`'e çift tıkla, site açılır.
 

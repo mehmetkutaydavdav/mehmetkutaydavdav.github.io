@@ -1,0 +1,5 @@
+.private-run/
+.env
+.env.*
+!.env.example
+node_modules/
