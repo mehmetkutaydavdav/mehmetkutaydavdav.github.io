@@ -24,7 +24,25 @@ JSON yedeği başka bir cihazda aynı düğmeden içe aktarılabilir. Tarayıcı
 
 ## Garmin → Strava → Atlas otomatik aktarımı
 
-Garmin zaten Strava’ya eşitlendiği için ikinci bir Garmin bağlantısı gerekmez. Strava OAuth üzerinden yalnızca aktiviteleri okuruz. GitHub Pages statik barındırmadır; gizli anahtar saklayamaz veya arka planda sunucu çalıştıramaz. Bu nedenle **hesap bağlama ve otomatik eşitleme için özel servis gerekir**. Halka açık sayfadaki bağlantı alanı servis olmadığında bunu açıkça gösterir; çalışıyormuş gibi davranmaz.
+### Hazır özel panel (önerilen)
+
+[Strava bağlantısını aç](https://kutay-kosu-atlasi.paddedchar4.chatgpt.site/setup.html).
+
+Bu panel yalnızca sahibinin ChatGPT hesabıyla açılır. Strava API uygulamanı https://www.strava.com/settings/api adresinde oluştur:
+
+- Application Name: **Kutay Koşu Atlası**
+- Website: `https://kutay-kosu-atlasi.paddedchar4.chatgpt.site`
+- Authorization Callback Domain: `kutay-kosu-atlasi.paddedchar4.chatgpt.site` (protokol veya yol olmadan)
+
+Client ID ve Client Secret bilgilerini yalnızca özel paneldeki forma yaz. Gizli anahtar şifrelenerek sunucuda tutulur; GitHub'a veya sohbet mesajlarına ekleme. Kaydetme sonrasında Strava'nın izin sayfası açılır. Özel aktiviteleri okuma iznini de ver; hesabına yazma izni istenmez.
+
+Strava'nın [güncel belgeleri](https://developers.strava.com/docs/getting-started/) yeni API uygulaması oluşturmak için abonelik gerektiriyor. Abonelik olmadan dosya içe aktarma kullanılabilir.
+
+Bağlantıdan sonra özel atlas açıkken ilk geçmiş aktarımı yapılır ve yeni kayıtlar 15 dakikada bir kontrol edilir. **Bu barındırılan sürümde sayfa kapalıyken çalışan zamanlama veya webhook henüz etkin değildir.** Strava kayıtları özel sunucuda saklanır; notlar ve dosyadan içe aktarılanlar tarayıcıya özeldir. Genel GitHub sayfası kişisel Strava verilerini göstermez.
+
+### Kendi Node.js servisini çalıştırmak (alternatif)
+
+Garmin zaten Strava’ya eşitlendiği için ikinci bir Garmin bağlantısı gerekmez. Strava OAuth üzerinden yalnızca aktiviteleri okuruz. GitHub Pages statik barındırmadır; gizli anahtar saklayamaz veya arka planda sunucu çalıştıramaz. Bu nedenle **hesap bağlama ve otomatik eşitleme için özel servis gerekir**. Halka açık sayfadaki **Strava ile bağlan** düğmesi artık barındırılan özel paneli açar.
 
 ### Kendi bilgisayarında özel servis
 
